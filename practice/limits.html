@@ -920,7 +920,7 @@ window.SKILLS = function (H) {
   var APP = window.APP, BOOK = window.BOOK, SK = [];
   var KEY = "skillprac_" + APP.key + "_v1", S = {};
   try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
-  var EMBED = /[?&]embed/.test(location.search);
+  var EMBED = !!window.__EMB || /[?&]embed/.test(location.search);
   if (EMBED) document.documentElement.className += " embed";
   function tell(m) { if (EMBED) try { parent.postMessage(m, "*"); } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} tell({ sp: 1, key: APP.key, S: S }); }
@@ -1263,7 +1263,7 @@ window.SKILLS = function (H) {
     clearTimeout(armed); armed = 0; b.textContent = "Reset scores"; S = {}; save(); home();
   });
   $("#home").onclick = function (e) { e.preventDefault(); home(); };
-  var h0 = location.hash.slice(1).replace(/-/g, ".");
+  var h0 = (window.__H || location.hash.slice(1)).replace(/-/g, ".");
   if (h0 && SK.some(function (k) { return k.id === h0; })) open(h0); else home();
   tell({ sp: 1, key: APP.key, S: S, ready: 1 });
 })();
